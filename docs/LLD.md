@@ -339,3 +339,14 @@ Implemented and operational in `server/src/models/`:
 | **`AnalysisReportService`** | `server/src/services/analysisReportService.js` | **IMPLEMENTED** | Stores, updates, and queries complete 3-way skill triangulation analysis reports in MongoDB. |
 | **`AuthService`** | `server/src/services/authService.js` | **IMPLEMENTED** | Salted password hashing via `bcryptjs`, timing-safe credential verification, JWT issuance, and user sanitization. |
 | **`GeminiTriangulationService`**| `server/src/services/triangulationService.js` | *PLANNED (Day 8)* | Orchestrating Gemini 1.5 Pro to synthesize resume claims against GitHub code evidence and target JD. |
+
+## Placement workspace API
+
+| Method and path | Request | Result |
+| --- | --- | --- |
+| `POST /api/v1/placement/resume` | Multipart PDF, field `resume` | PDF text and canonical repository URLs from text and annotations |
+| `POST /api/v1/placement/analyze` | `resumeText`, optional `resumeLinks`, `repositoryUrls`, `jobDescription` | Resume checks, score components, evidence tables, repository failures and learning journey |
+| `POST /api/v1/placement/viva/repository` | `repositoryUrl` | Commit-pinned source findings, concept questions and NVIDIA availability |
+| `POST /api/v1/placement/viva/evaluate` | `repositoryUrl`, `commit`, `conceptId`, `answer`, optional `useAi` | Rubric coverage, next practice task and optional coaching |
+
+The scan reads public source, excludes common test, generated, vendor and hidden paths, and samples up to 48 files of 30 KiB or less from each repository. Cite results with the commit SHA, path and line. The analysis returns readable partial results when only some repositories can be scanned. Viva asks the student to rescan if the repository commit changes before submission.

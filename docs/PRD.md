@@ -114,3 +114,9 @@ In engineering campus placements and junior tech hiring, recruiters and students
 - **Performance:** Frontend initial page load time under 1.5 seconds. Backend health check response latency under 20 milliseconds.
 - **Security:** Strict separation of environment secrets via `.env`. Zero transmission or storage of GitHub personal access tokens.
 - **Maintainability:** Modular, layered code structure adhering strictly to the Controller-Service-Repository pattern.
+
+## Student and recruiter workspace release
+
+- Students can submit a digital PDF or resume text, select up to three public repository links and paste a target job description. Results include resume checks, source citations, role evidence and prioritized practice tasks.
+- Recruiters can review a supplied resume against the same source and job rubric. Candidate review is a per-resume workflow. Repository evidence supports interview follow-up and the reviewer confirms individual contribution.
+- For viva practice, a student submits a repository, selects detected concepts, and submits a typed answer or an edited browser-generated transcript. The system returns topic coverage and practice steps. NVIDIA feedback is optional.

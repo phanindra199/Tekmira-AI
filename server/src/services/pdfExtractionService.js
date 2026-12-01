@@ -23,8 +23,8 @@ export class PdfExtractionService {
       throw new AppError('A non-empty PDF binary buffer is required for text extraction', 400);
     }
 
+    const parser = new PDFParse({ data: pdfBuffer });
     try {
-      const parser = new PDFParse({ data: pdfBuffer });
       const parsedData = await parser.getText();
 
       const rawContent = parsedData.text || '';
@@ -57,6 +57,9 @@ export class PdfExtractionService {
         characterCount,
         isScanned,
         warning,
+        ...(options.includeLinks ? {
+          links: (await parser.getInfo({ parsePageInfo: true })).pages.flatMap(page => page.links.map(link => link.url))
+        } : {}),
         preview: sanitizedText.slice(0, 300) + (sanitizedText.length > 300 ? '...' : '')
       };
     } catch (error) {
@@ -86,6 +89,8 @@ export class PdfExtractionService {
 
       // General PDF parser exception
       throw new AppError(`Failed to extract text from PDF: ${error.message}`, 400);
+    } finally {
+      await parser.destroy().catch(() => {});
     }
   }
 

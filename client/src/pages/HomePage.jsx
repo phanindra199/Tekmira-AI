@@ -29,7 +29,7 @@ export default function HomePage() {
     {
       step: '02',
       title: 'GitHub Evidence Analysis',
-      description: 'Connect your public GitHub username. The engine mines public repositories, verifies author commit logs, analyzes dependency trees, and samples code implementations.',
+      description: 'Use public GitHub links from your resume or supply them directly. Tekmira scans source files and links detected concepts to specific lines.',
       icon: Github,
       badge: 'Step 2: Proof'
     },
@@ -52,7 +52,7 @@ export default function HomePage() {
   const platformCapabilities = [
     {
       title: 'Evidence-Backed Verification',
-      description: 'Eliminate resume inflation. Every claimed proficiency is cross-referenced with real commits and source files in authentic student-authored repositories.',
+      description: 'Compare recognized resume skills with evidence from the linked repositories. Review source citations during interview preparation or candidate review.',
       icon: Code2
     },
     {
@@ -92,16 +92,16 @@ export default function HomePage() {
 
           {/* Call-to-Action Navigation */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
-            <Link to="/dashboard">
+            <Link to="/student">
               <Button size="lg" variant="primary" icon={ArrowRight} iconPosition="right">
-                Get Started
+                Student workspace
               </Button>
             </Link>
-            <a href="#how-it-works">
+            <Link to="/recruiter">
               <Button size="lg" variant="outline">
-                Explore Features
+                Recruiter workspace
               </Button>
-            </a>
+            </Link>
           </div>
 
           {/* Trust & Architecture Principles Banner */}
@@ -114,9 +114,9 @@ export default function HomePage() {
             </div>
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
               <span className="text-xs font-bold text-navy-900 uppercase tracking-wider block mb-1">
-                Zero Hallucination
+                Source Citations
               </span>
-              <span className="text-xs text-slate-500">Grounded in code proofs</span>
+              <span className="text-xs text-slate-500">GitHub file and line links</span>
             </div>
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
               <span className="text-xs font-bold text-navy-900 uppercase tracking-wider block mb-1">

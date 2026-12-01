@@ -38,7 +38,8 @@ export default function Navbar({ onToggleSidebar }) {
   }, [location.pathname]);
 
   const mainNavLinks = [
-    { name: 'Home', path: '/' },
+    { name: 'Students', path: '/student' },
+    { name: 'Recruiters', path: '/recruiter' },
     { name: 'Dashboard', path: '/dashboard' },
     { name: 'Resume', path: '/resume-analysis' },
     { name: 'GitHub', path: '/github-analysis' },

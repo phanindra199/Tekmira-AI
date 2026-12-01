@@ -180,3 +180,9 @@ Tekmira AI utilizes a **Dual-Database Strategy** to leverage the distinct advant
                                                                                                   ▼
 [React Visual Report] ◄── [REST API Dispatch] ◄── [Readiness Score Matrix] ◄── [MongoDB: reports]
 ```
+
+## Workspace request flow
+
+React exposes `/student` and `/recruiter`. The shared analysis workflow first extracts text and URI annotations from the uploaded PDF, then sends the text, target job, and public links to Express. The API resolves each repository to its default-branch commit, reads a bounded source sample and extracts implementation signals using a JavaScript syntax tree or language-specific signatures. The scoring layer uses those signals and returns citations to the commit. Workspace requests do not require database persistence.
+
+Viva loads questions from the same evidence scan. The browser can place recognized speech into the editable answer field. Express checks the repository revision and the selected concept before scoring topic coverage. When the student opts in and NVIDIA is configured, Express also requests written coaching from NVIDIA NIM.

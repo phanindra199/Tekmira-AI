@@ -71,7 +71,7 @@ export function sanitizeFileName(originalName) {
   }
 
   // Strip path separators, null bytes, and non-whitelisted characters
-  const baseName = path.basename(originalName)
+  const baseName = path.posix.basename(originalName.replace(/\\/g, '/'))
     .replace(/\0/g, '')
     .replace(/[^a-zA-Z0-9._-]/g, '_');
 

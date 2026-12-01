@@ -7,6 +7,41 @@
 
 ---
 
+## Student and recruiter workspaces
+
+The home page opens either workspace. Both accept a text PDF or pasted resume, pick up public GitHub repository links from the resume, and compare the claims with source evidence and an optional job description.
+
+| Workspace | What it shows |
+| --- | --- |
+| `/student` | Resume issue checks, placement readiness, required and preferred job skills, source citations, a learning journey, and repository viva |
+| `/recruiter` | Candidate resume checks, job match, and source citations for each supported skill or concept |
+
+The workspaces run without a Gemini key or a database connection in development. Account, saved application, and legacy dashboard features have their own setup requirements.
+
+### What changed
+
+| Feature | Before | Workspace behavior |
+| --- | --- | --- |
+| Resume | PDF text extraction and optional Gemini claim extraction | Readability and placeholder checks, pasted text, GitHub URLs from PDF text and clickable annotations |
+| GitHub | Language statistics, dependencies, commits and test indicators | Scans public source and links findings to a file and line at the inspected commit |
+| React | Framework-level signal | Identifies features such as state, effects, refs, controlled inputs, routing, props, and list keys when matching code is found |
+| Job scoring | Existing triangulation score | Displays document readability, resume keyword match, skill evidence, job evidence, and a workspace Placement Readiness Index (PRI) |
+| Recruiter | General dashboard and analytics | Candidate-by-candidate evidence review with no automatic selection |
+| Viva | Typed answers based on a report or a preset question bank | Choose concepts found in a submitted public repository, speak or type, and get scored topic coverage and practice steps |
+| Learning journey | Remediation in the existing analysis report | Prioritized role gaps, résumé claims that need evidence, and concept exercises |
+
+Workspace PRI uses **65% job evidence + 35% resume skill evidence**. It appears when all three inputs produce enough data to calculate those components. Required skills count twice as much as preferred ones. The workspace shows scan coverage and any GitHub errors. The existing dashboard retains its scoring formula.
+
+### API configuration
+
+- **GitHub REST API** supplies public repository metadata, the default-branch commit, and file tree. The app reads public source from GitHub's raw file host. A public repo works without signing in. Set an optional server-side `GITHUB_TOKEN` to raise the [GitHub REST request limit](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api). The workspace scans up to three repos and samples up to 48 eligible source files per repo.
+- **NVIDIA NIM** is optional for viva coaching. Sign in to [NVIDIA Build](https://build.nvidia.com/explore/discover), choose a model with a hosted chat endpoint, and set `NVIDIA_API_KEY` and `NVIDIA_MODEL` in `server/.env`. Use the exact model ID from the model’s API example. With Docker Compose, set these in the root `.env` instead. The student can opt in per practice answer. The rubric still runs if the provider is unavailable.
+- **Voice** uses the browser's speech recognition engine. Use a browser that supports microphone transcription on localhost or HTTPS. In other browsers, students can type the answer.
+
+For a local check, run `npm run setup:dependencies` and `npm run dev`, then open `http://localhost:5173/student` or `http://localhost:5173/recruiter`. If Vite cannot enumerate network interfaces in a restricted environment, run the backend with `npm run dev:server` and the frontend with `npm --prefix client run dev -- --host 127.0.0.1`.
+
+Run `npm --prefix server run test:placement` to verify PDF hyperlink extraction, source citations, scoring, and the viva API.
+
 ## 📖 Table of Contents
 
 - [Overview & The Problem Solved](#-overview--the-problem-solved)
@@ -207,6 +242,8 @@ docker compose logs -f
 ---
 
 ## 🧪 Automated Verification & Testing
+
+The workspace-specific integration suite runs under `npm run test:placement` in `server`. The table below describes the original suite.
 
 Tekmira AI includes **80 comprehensive automated tests** across 8 specialized suites covering business logic, schema parsing, HTTP APIs, container configurations, aggregation pipelines, and adversarial prompt injection defenses:
 
