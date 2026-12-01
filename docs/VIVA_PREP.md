@@ -776,3 +776,13 @@ $$\text{Viva Score} = \text{round}(0.40 \times \text{Accuracy} + 0.35 \times \te
    - **Answer:** *"Freeform grading is prone to inconsistent marks and subjective hallucination. By enforcing a 3-part rubric (Technical Accuracy, Evidence Awareness, Conceptual Clarity) via Zod schemas and Gemini's `responseJsonSchema`, we guarantee mathematically consistent scores, itemized correct points, and explicit gap disclosures."*
 3. **Viva Question:** *"How does the frontend dashboard manage data when multiple asynchronous endpoints are queried simultaneously?"*
    - **Answer:** *"The dashboard uses parallel `AbortController` lifecycles inside `useEffect`. If the user navigates away before responses complete, pending requests are aborted to prevent memory leaks and race conditions. Furthermore, each section maintains its own distinct loading and error boundaries so failure in one service does not crash the entire candidate portal."*
+
+## Student and recruiter workspace viva
+
+**Why parse a JavaScript syntax tree?** A syntax tree lets the scanner distinguish a React hook call from a comment, a string or an unused dependency. Source locations let you link that call back to the inspected commit.
+
+**How is PRI calculated in the workspace?** It combines 65% job requirement evidence and 35% resume skill evidence. Required job skills have twice the weight of preferred job skills. Resume readability and keyword match are visible as their own scores.
+
+**What happens when there is no AI key?** PDF extraction, source detection, scoring, question selection and topic coverage all run locally in the app. The browser supplies microphone transcription where supported. NVIDIA adds optional written coaching.
+
+**Can a GitHub citation establish authorship?** It establishes which source the scanner found and where it is. A reviewer can use the citation to ask the candidate to explain what they personally implemented.

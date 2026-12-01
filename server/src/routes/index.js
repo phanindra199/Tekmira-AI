@@ -6,6 +6,7 @@ import jobRoutes from './jobRoutes.js';
 import analysisRoutes from './analysisRoutes.js';
 import aiRoutes from './aiRoutes.js';
 import interviewRoutes from './interviewRoutes.js';
+import placementRoutes from './placementRoutes.js';
 
 const router = Router();
 
@@ -21,6 +22,7 @@ v1Router.use('/jobs', jobRoutes);
 v1Router.use('/analysis', analysisRoutes);
 v1Router.use('/ai', aiRoutes);
 v1Router.use('/interview', interviewRoutes);
+v1Router.use('/placement', placementRoutes);
 
 router.use('/v1', v1Router);
 

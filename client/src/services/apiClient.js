@@ -5,13 +5,13 @@ import { normalizeApiError } from '../utils/apiError';
  * Tekmira AI Centralized Axios HTTP Client
  * 
  * Configured with:
- * - Vite environment variable base URL (VITE_API_BASE_URL)
+ * - Vite environment variable base URL (VITE_API_BASE_URL or VITE_API_URL)
  * - Safe 15-second request timeouts
  * - JSON serialization headers
  * - Request authorization token injection (Phase 2 ready)
  * - Normalized, safe response and error interceptors (no stack traces)
  */
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,

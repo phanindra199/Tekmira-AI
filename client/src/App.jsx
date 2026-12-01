@@ -14,12 +14,15 @@ import SkillEvidencePage from './pages/SkillEvidencePage';
 import InterviewPrepPage from './pages/InterviewPrepPage';
 import SettingsPage from './pages/SettingsPage';
 import ApplicationsPage from './pages/ApplicationsPage';
+import PlacementWorkspacePage from './pages/PlacementWorkspacePage';
 
 export default function App() {
   return (
     <Routes>
       {/* Public Pages */}
       <Route path="/" element={<HomePage />} />
+      <Route path="/student" element={<PlacementWorkspacePage key="student" />} />
+      <Route path="/recruiter" element={<PlacementWorkspacePage key="recruiter" recruiter />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
 
